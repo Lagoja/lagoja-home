@@ -1,0 +1,5 @@
+#!/bin/sh
+# Block commits that contain secrets.
+GL="${DEVBOX_GLOBAL_PREFIX:-$HOME/.local/share/devbox/global/default/.devbox/nix/profile/default}/bin/gitleaks"
+command -v gitleaks >/dev/null 2>&1 && GL=gitleaks
+exec "$GL" git --pre-commit --staged --redact -v

@@ -1,0 +1,28 @@
+[opener]
+edit = [
+  { run = "direnv exec . ${EDITOR} $1", desc = "$EDITOR", block = true, for = "unix" }
+]
+bat = [
+  { run = "bat $1 --paging=always", desc = "Preview", block = true, for = "unix"}
+]
+
+[open]
+rules = [
+	# Folder
+	{ name = "*/", use = [ "edit", "open", "reveal" ] },
+	# Text
+	{ mime = "text/*", use = [ "edit", "bat" ,"reveal" ] },
+	# Image
+	{ mime = "image/*", use = [ "open", "reveal" ] },
+	# Media
+	{ mime = "{audio,video}/*", use = [ "play", "reveal" ] },
+	# Archive
+	{ mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", use = [ "extract", "reveal" ] },
+	# JSON
+	{ mime = "application/{json,ndjson}", use = [ "edit", "reveal", "bat" ] },
+	{ mime = "*/javascript", use = [ "edit", "bat", "reveal"] },
+	# Empty file
+	{ mime = "inode/empty", use = [ "edit", "reveal" ] },
+	# Fallback
+	{ name = "*", use = [ "open", "bat", "reveal"] },
+]

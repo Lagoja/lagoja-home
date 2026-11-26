@@ -1,0 +1,36 @@
+[include]
+	# identity and machine-specific settings live here (not synced)
+	path = ~/.gitconfig.local
+[init]
+	defaultBranch = main
+[credential]
+	helper = osxkeychain
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[push]
+	autoSetupRemote = true
+[core]
+	pager = delta
+	autocrlf = input
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictstyle = diff3
+[diff]
+	colorMoved = default
+	external = difft
+[http]
+	postBuffer = 157286400
+[pager]
+	difftool = true
+[credential "https://github.com"]
+	helper = 
+	helper = !$HOME/.local/share/devbox/global/default/.devbox/nix/profile/default/bin/gh auth git-credential
+[credential "https://gist.github.com"]
+	helper = 
+	helper = !$HOME/.local/share/devbox/global/default/.devbox/nix/profile/default/bin/gh auth git-credential

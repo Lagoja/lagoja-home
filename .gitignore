@@ -1,0 +1,15 @@
+# devbox-managed state
+.devbox/
+
+# OS / tool noise
+.DS_Store
+*.log
+
+# machine-local state that churns or may hold paths/secrets
+dotfiles/fish/.config/fish/fish_variables
+
+# never commit secrets
+.env
+*.pem
+*.key
+id_*
